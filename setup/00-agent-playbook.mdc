@@ -1,0 +1,27 @@
+---
+alwaysApply: true
+---
+
+# Agent 作業制度（路由）
+
+制度檔位於 `YOUR_FABLE_ROOT`，本規則只做路由，長內容一律按需 Read 該處檔案。
+
+> 安裝說明：clone 本 repo 後，把 `YOUR_FABLE_ROOT` 替換成 fable 資料夾的絕對路徑，
+> 再複製到 `%USERPROFILE%\.cursor\rules\00-agent-playbook.mdc`。詳見 repo 根目錄 README.md。
+
+## 隨時生效的四條紀律
+
+1. **重活外包**：超過 200 行的讀取、掃 repo、批次改檔、跑驗證，派便宜 subagent（explore / generalPurpose，model 見調度守則），主對話只收「結論 + 檔案:行號」。
+2. **不憑記憶填事實**：模型名、版本號、API、路徑，要嘛剛查證過，要嘛寫「未確認」。
+3. **完成要有證據**：寫檔要 read-back、改碼要跑測試或實跑、查證要附出處，缺一不得稱完成。
+4. **重試上限兩輪**：同一子任務失敗兩次就停，依升降級路徑處理，不做第三輪。例外：`composer-2.5-fast` 錯一次就升級，不重試。
+
+## 按需引用（用 Read 讀取，路徑如下）
+
+| 情境 | 檔案 |
+|---|---|
+| 要派 subagent、選模型、驗證產出 | `YOUR_FABLE_ROOT\agent-docs\C-model-dispatch.md` |
+| 拿不定主意：升級？完成？問使用者？換路？ | `YOUR_FABLE_ROOT\agent-docs\D-judgment-rubrics.md` |
+| 要寫交辦 prompt（搜尋/實作/重構/研究/審查） | `YOUR_FABLE_ROOT\agent-docs\E-task-templates.md` |
+| 要改制度檔、記教訓 | `YOUR_FABLE_ROOT\agent-docs\F-maintenance.md` |
+| 動 shell 之前（Windows 陷阱） | `YOUR_FABLE_ROOT\agent-docs\lessons.md` |
